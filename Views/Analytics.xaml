@@ -1,0 +1,361 @@
+<UserControl x:Class="GroovevieSoftware.Views.Analytics"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+    <Grid Background="#F8FAFC">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1E293B" Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="📊 Business Analytics" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="BusinessNameTextBlock" FontSize="14" Foreground="#94A3B8"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="RefreshButton" Content="🔄 Refresh" FontSize="14" Padding="16,8" 
+                            Background="#10B981" Foreground="White" BorderThickness="0" Margin="0,0,12,0"
+                            Click="RefreshButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                    <Button x:Name="BackButton" Content="← Back to Dashboard" FontSize="14" Padding="16,8" 
+                            Background="#6B7280" Foreground="White" BorderThickness="0"
+                            Click="BackButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Date Filter Section -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" Text="📅 Analytics Period:" FontSize="14" FontWeight="SemiBold" 
+                           VerticalAlignment="Center" Foreground="#1E293B" Margin="0,0,16,0"/>
+                
+                <!-- Quick Filter Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0">
+                    <Button x:Name="TodayFilterButton" Content="Today" Padding="12,6" Background="#3B82F6" 
+                            Foreground="White" BorderThickness="0" Margin="0,0,8,0"
+                            Click="TodayFilterButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                    <Button x:Name="WeekFilterButton" Content="This Week" Padding="12,6" Background="#6B7280" 
+                            Foreground="White" BorderThickness="0" Margin="0,0,8,0"
+                            Click="WeekFilterButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                    <Button x:Name="MonthFilterButton" Content="This Month" Padding="12,6" Background="#6B7280" 
+                            Foreground="White" BorderThickness="0" Margin="0,0,8,0"
+                            Click="MonthFilterButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                    <Button x:Name="AllTimeFilterButton" Content="All Time" Padding="12,6" Background="#6B7280" 
+                            Foreground="White" BorderThickness="0"
+                            Click="AllTimeFilterButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                </StackPanel>
+                
+                <!-- Custom Date Range -->
+                <TextBlock Grid.Column="2" Text="Custom Range:" FontSize="12" FontWeight="SemiBold" 
+                           VerticalAlignment="Center" Foreground="#64748B" Margin="0,0,8,0"/>
+                
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="0,0,16,0">
+                    <DatePicker x:Name="StartDatePicker" Width="120" Margin="0,0,8,0"
+                                SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+                    <TextBlock Text="to" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#64748B"/>
+                    <DatePicker x:Name="EndDatePicker" Width="120" Margin="0,0,8,0"
+                                SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+                    <Button x:Name="ApplyCustomRangeButton" Content="Apply" Padding="8,4" Background="#10B981" 
+                            Foreground="White" BorderThickness="0"
+                            Click="ApplyCustomRangeButton_Click" Style="{DynamicResource ModernButtonStyle}"/>
+                </StackPanel>
+                
+                <TextBlock Grid.Column="5" x:Name="FilterStatusText" Text="Showing data for today" 
+                           FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel>
+                <!-- Loading Indicator -->
+                <Border x:Name="LoadingPanel" Background="White" CornerRadius="8" Padding="40" 
+                        HorizontalAlignment="Center" Visibility="Visible" Effect="{DynamicResource CardShadow}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="📊" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <TextBlock Text="Loading Analytics..." FontSize="16" FontWeight="SemiBold" 
+                                   HorizontalAlignment="Center" Foreground="#64748B"/>
+                        <TextBlock Text="Please wait while we analyze your business data..." FontSize="12" 
+                                   HorizontalAlignment="Center" Foreground="#94A3B8" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Analytics Content -->
+                <StackPanel x:Name="AnalyticsContent" Visibility="Collapsed">
+                    <!-- Key Performance Indicators -->
+                    <TextBlock Text="Key Performance Indicators" FontSize="20" FontWeight="Bold" 
+                               Foreground="#1E293B" Margin="0,0,0,16"/>
+                    
+                    <Grid Margin="0,0,0,32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Row 1 KPIs -->
+                        <Border Grid.Row="0" Grid.Column="0" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="0,0,8,8" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="💰" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TotalRevenueText" Text="₦0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#10B981"/>
+                                <TextBlock Text="Total Revenue" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="0" Grid.Column="1" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="4,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="📋" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TotalOrdersText" Text="0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#3B82F6"/>
+                                <TextBlock Text="Total Orders" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="0" Grid.Column="2" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="4,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="📅" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TotalBookingsText" Text="0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#8B5CF6"/>
+                                <TextBlock Text="Total Bookings" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="0" Grid.Column="3" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="8,0,0,8" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="📈" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="AverageOrderValueText" Text="₦0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#F59E0B"/>
+                                <TextBlock Text="Avg Order Value" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Row 2 KPIs -->
+                        <Border Grid.Row="1" Grid.Column="0" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="0,0,8,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="⏳" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="PendingOrdersText" Text="0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#EF4444"/>
+                                <TextBlock Text="Pending Orders" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="1" Grid.Column="1" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="4,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="CompletedOrdersText" Text="0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#10B981"/>
+                                <TextBlock Text="Completed Orders" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="1" Grid.Column="2" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="4,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="🎯" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TodayOrdersText" Text="0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#06B6D4"/>
+                                <TextBlock Text="Today's Orders" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Row="1" Grid.Column="3" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="8,0,0,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="💵" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TodayRevenueText" Text="₦0" FontSize="24" FontWeight="Bold" 
+                                           HorizontalAlignment="Center" Foreground="#84CC16"/>
+                                <TextBlock Text="Today's Revenue" FontSize="12" HorizontalAlignment="Center" 
+                                           Foreground="#64748B"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Charts Section -->
+                    <Grid Margin="0,0,0,32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Revenue Trend Chart -->
+                        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="0,0,16,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock x:Name="RevenueTrendTitle" Text="Revenue Trend" FontSize="16" FontWeight="Bold" 
+                                           Foreground="#1E293B" Margin="0,0,0,16"/>
+                                <lvc:CartesianChart x:Name="RevenueChart" Height="300"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Order Status Breakdown -->
+                        <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="20" 
+                                Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock x:Name="OrderStatusTitle" Text="Order Status Breakdown" FontSize="16" FontWeight="Bold" 
+                                           Foreground="#1E293B" Margin="0,0,0,16"/>
+                                <lvc:PieChart x:Name="OrderStatusChart" Height="300"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Performance Metrics -->
+                    <Grid Margin="0,0,0,32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Revenue Growth -->
+                        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" 
+                                Margin="0,0,16,0" Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="Revenue Growth" FontSize="16" FontWeight="Bold" 
+                                           Foreground="#1E293B" Margin="0,0,0,16"/>
+                                
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="This Week" FontSize="12" Foreground="#64748B"/>
+                                        <TextBlock x:Name="ThisWeekRevenueText" Text="₦0" FontSize="18" FontWeight="Bold" 
+                                                   Foreground="#1E293B"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <TextBlock x:Name="WeeklyGrowthIcon" Text="📈" FontSize="12" Margin="0,0,4,0"/>
+                                            <TextBlock x:Name="WeeklyGrowthText" Text="0%" FontSize="12" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="This Month" FontSize="12" Foreground="#64748B"/>
+                                        <TextBlock x:Name="ThisMonthRevenueText" Text="₦0" FontSize="18" FontWeight="Bold" 
+                                                   Foreground="#1E293B"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <TextBlock x:Name="MonthlyGrowthIcon" Text="📈" FontSize="12" Margin="0,0,4,0"/>
+                                            <TextBlock x:Name="MonthlyGrowthText" Text="0%" FontSize="12" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                
+                                <Separator Margin="0,8"/>
+                                
+                                <StackPanel Margin="0,16,0,0">
+                                    <TextBlock Text="This Year Total" FontSize="12" Foreground="#64748B"/>
+                                    <TextBlock x:Name="ThisYearRevenueText" Text="₦0" FontSize="20" FontWeight="Bold" 
+                                               Foreground="#10B981"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Top Menu Items -->
+                        <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="20" 
+                                Effect="{DynamicResource CardShadow}">
+                            <StackPanel>
+                                <TextBlock Text="Top Menu Items" FontSize="16" FontWeight="Bold" 
+                                           Foreground="#1E293B" Margin="0,0,0,16"/>
+                                <ListView x:Name="TopMenuItemsList" Height="200" BorderThickness="0" 
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                
+                                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" 
+                                                           Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding OrderCount}" FontSize="12" 
+                                                           Foreground="#64748B" Margin="8,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding RevenueNaira}" FontSize="12" 
+                                                           FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Monthly Overview Chart -->
+                    <Border Background="White" CornerRadius="8" Padding="20" Effect="{DynamicResource CardShadow}">
+                        <StackPanel>
+                            <TextBlock x:Name="MonthlyOverviewTitle" Text="Monthly Overview" FontSize="16" FontWeight="Bold" 
+                                       Foreground="#1E293B" Margin="0,0,0,16"/>
+                            <lvc:CartesianChart x:Name="MonthlyChart" Height="300"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="CardShadow" Color="Black" Direction="270" ShadowDepth="2" Opacity="0.1" BlurRadius="8"/>
+        
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+</UserControl>

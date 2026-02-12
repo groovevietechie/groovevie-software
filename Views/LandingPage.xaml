@@ -1,0 +1,317 @@
+<UserControl x:Class="GroovevieSoftware.Views.LandingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1200">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1E293B" Offset="0"/>
+                <GradientStop Color="#334155" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Top Right - Powered by Techtasker -->
+        <TextBlock Grid.Row="0" Grid.Column="1" 
+                   Text="Powered by Techtasker" 
+                   FontSize="12" 
+                   Foreground="yellow" 
+                   HorizontalAlignment="Right" 
+                   VerticalAlignment="Top" 
+                   Margin="0,10,40,10"
+                   FontStyle="Italic"/>
+
+        <!-- Left Side - Information Panel -->
+        <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="40">
+            <StackPanel>
+                <!-- Header with Logo -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,40">
+                    <Border Width="80" Height="80" CornerRadius="16" Background="White" Padding="8" Margin="0,0,20,0">
+                        <Image Source="/Assets/logo.jpg" Stretch="UniformToFill" 
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Groovevie Software" FontSize="36" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,8"/>
+                        <TextBlock Text="Business Management System" FontSize="18" 
+                                   Foreground="#94A3B8"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Welcome Section -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="30" Margin="0,0,0,30" 
+                        Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="🎉 Welcome to Groovevie Software" FontSize="24" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,16"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="16" Foreground="#CBD5E1" LineHeight="24">
+                            Your comprehensive business management solution designed to streamline operations, 
+                            boost efficiency, and drive growth. From order management to analytics, we've got 
+                            everything you need to run your business successfully.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Key Features -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="30" Margin="0,0,0,30" 
+                        Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="✨ Key Features" FontSize="20" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,20"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Left Column Features -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📋" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Order Management" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Track and manage customer orders in real-time" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📅" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Booking System" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Manage service bookings and appointments" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📊" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Analytics Dashboard" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Comprehensive business insights and reports" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- Right Column Features -->
+                            <StackPanel Grid.Column="1">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="🔔" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Real-time Notifications" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Instant alerts for new orders and bookings" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="💰" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Revenue Tracking" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Monitor sales and financial performance" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="🔒" FontSize="20" Foreground="yellow" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Secure Access" FontWeight="SemiBold" 
+                                                   Foreground="White" FontSize="14"/>
+                                        <TextBlock Text="Business-specific access codes for security" 
+                                                   Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Benefits Section -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="30" Margin="0,0,0,30" 
+                        Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="🚀 Why Choose Groovevie?" FontSize="20" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,20"/>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="✅" FontSize="16" Foreground="yellow" Margin="0,0,12,0"/>
+                            <TextBlock Text="Increase operational efficiency by up to 40%" 
+                                       Foreground="#CBD5E1" FontSize="14"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="✅" FontSize="16" Foreground="yellow" Margin="0,0,12,0"/>
+                            <TextBlock Text="Real-time data synchronization across all devices" 
+                                       Foreground="#CBD5E1" FontSize="14"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="✅" FontSize="16" Foreground="yellow" Margin="0,0,12,0"/>
+                            <TextBlock Text="Professional analytics for data-driven decisions" 
+                                       Foreground="#CBD5E1" FontSize="14"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="✅" FontSize="16" Foreground="yellow" Margin="0,0,12,0"/>
+                            <TextBlock Text="Secure cloud-based infrastructure" 
+                                       Foreground="#CBD5E1" FontSize="14"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Support Section -->
+                <Border Background="#10B981" CornerRadius="12" Padding="30" Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="💬 Need Help?" FontSize="18" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,12"/>
+                        <TextBlock Text="Our support team is here to help you get started and make the most of Groovevie Software." 
+                                   Foreground="White" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                        <TextBlock Text="📧 Contact: support@groovevie.com" 
+                                   Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Right Side - Access Panel -->
+        <Border Grid.Row="1" Grid.Column="1" Background="#0F172A" Padding="40">
+            <StackPanel VerticalAlignment="Center">
+                <!-- Access Header -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="30" Margin="0,0,0,30" 
+                        Effect="{DynamicResource CardShadow}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="🔐" FontSize="48" Foreground="yellow" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <TextBlock Text="Business Access" FontSize="24" FontWeight="Bold" 
+                                   Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="Enter your unique business slug to connect to your business dashboard" 
+                                   FontSize="14" Foreground="#94A3B8" HorizontalAlignment="Center" 
+                                   TextWrapping="Wrap" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Access Form -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="30" Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="Access Code" FontSize="14" FontWeight="SemiBold" 
+                                   Foreground="#CBD5E1" Margin="0,0,0,8"/>
+                        <TextBox x:Name="AccessCodeTextBox" 
+                                 FontSize="16" 
+                                 Padding="12" 
+                                 Margin="0,0,0,20" 
+                                 Background="#374151" 
+                                 Foreground="White" 
+                                 BorderBrush="#4B5563"
+                                 BorderThickness="2"
+                                 KeyDown="AccessCodeTextBox_KeyDown"
+                                 Text=""
+                                 Style="{DynamicResource ModernTextBoxStyle}"/>
+                        
+                        <Button x:Name="ConnectButton" 
+                                Content="🚀 Connect to Dashboard" 
+                                FontSize="16" 
+                                FontWeight="SemiBold"
+                                Padding="16,12" 
+                                Background="#10B981" 
+                                Foreground="White" 
+                                BorderThickness="0"
+                                Margin="0,0,0,20"
+                                Click="ConnectButton_Click"
+                                Style="{DynamicResource ModernButtonStyle}"/>
+                        
+                        <TextBlock x:Name="StatusTextBlock" 
+                                   Text="" 
+                                   FontSize="14" 
+                                   Foreground="#EF4444" 
+                                   HorizontalAlignment="Center" 
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Quick Info -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="20" Margin="0,30,0,0" 
+                        Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="💡 Quick Start" FontSize="16" FontWeight="Bold" 
+                                   Foreground="White" Margin="0,0,0,12"/>
+                        <TextBlock Text="1. Enter your business slug" 
+                                   Foreground="#94A3B8" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBlock Text="2. Click 'Connect to Dashboard'" 
+                                   Foreground="#94A3B8" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBlock Text="3. Start managing your business!" 
+                                   Foreground="#94A3B8" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="CardShadow" Color="Black" Direction="270" ShadowDepth="4" Opacity="0.3" BlurRadius="12"/>
+        
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#10B981"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+</UserControl>

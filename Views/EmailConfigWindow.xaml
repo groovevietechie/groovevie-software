@@ -1,0 +1,121 @@
+<Window x:Class="GroovevieSoftware.Views.EmailConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Email Configuration" Height="500" Width="600" 
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="#F8FAFC">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1E293B" Padding="20">
+            <StackPanel>
+                <TextBlock Text="📧 Email Configuration" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Configure email settings for sending booking confirmations" FontSize="12" Foreground="#94A3B8"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" Padding="30">
+            <StackPanel>
+                <!-- Email Settings Card -->
+                <Border Background="White" CornerRadius="8" Padding="25" Effect="{DynamicResource CardShadow}" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="SMTP Server Settings" 
+                                   FontSize="16" FontWeight="Bold" Margin="0,0,0,20" Foreground="#1E293B"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="SMTP Server:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="SmtpServerTextBox" Padding="10" Margin="0,5" 
+                                 Text="smtp.gmail.com" BorderBrush="#D1D5DB" BorderThickness="1"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="SMTP Port:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="SmtpPortTextBox" Padding="10" Margin="0,5" 
+                                 Text="587" BorderBrush="#D1D5DB" BorderThickness="1"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Sender Email:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" x:Name="SenderEmailTextBox" Padding="10" Margin="0,5" 
+                                 BorderBrush="#D1D5DB" BorderThickness="1" 
+                                 ToolTip="Your business email address (e.g., business@gmail.com)"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Sender Name:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" x:Name="SenderNameTextBox" Padding="10" Margin="0,5" 
+                                 Text="Groovevie Software" BorderBrush="#D1D5DB" BorderThickness="1"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="App Password:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <PasswordBox Grid.Row="5" Grid.Column="1" x:Name="SenderPasswordBox" Padding="10" Margin="0,5" 
+                                     BorderBrush="#D1D5DB" BorderThickness="1"
+                                     ToolTip="Gmail App Password (not your regular password)"/>
+
+                        <CheckBox Grid.Row="6" Grid.Column="1" x:Name="EnableSslCheckBox" Content="Enable SSL/TLS" 
+                                  IsChecked="True" Margin="0,10,0,0" Foreground="#64748B"/>
+                    </Grid>
+                </Border>
+
+                <!-- Instructions Card -->
+                <Border Background="White" CornerRadius="8" Padding="25" Effect="{DynamicResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="📋 Setup Instructions" FontSize="16" FontWeight="Bold" Margin="0,0,0,15" Foreground="#1E293B"/>
+                        
+                        <TextBlock Text="For Gmail:" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#64748B" Margin="0,0,0,10">
+                            1. Enable 2-Factor Authentication on your Gmail account<LineBreak/>
+                            2. Go to Google Account Settings → Security → App passwords<LineBreak/>
+                            3. Generate an App Password for "Mail"<LineBreak/>
+                            4. Use the generated 16-character password (not your regular password)
+                        </TextBlock>
+                        
+                        <TextBlock Text="For Other Email Providers:" FontWeight="Bold" Foreground="#1E293B" Margin="0,10,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#64748B" Margin="0,0,0,10">
+                            • Outlook: smtp-mail.outlook.com, Port 587<LineBreak/>
+                            • Yahoo: smtp.mail.yahoo.com, Port 587<LineBreak/>
+                            • Custom SMTP: Contact your email provider for settings
+                        </TextBlock>
+                        
+                        <Border Background="#FEF3C7" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚠️" FontSize="16" Margin="0,0,10,0"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#92400E">
+                                    <Run Text="Security Note: "/>
+                                    Your email credentials are stored locally in appsettings.json. Keep this file secure and never share it.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Actions -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Test Email" Padding="16,8" Background="#F59E0B" Foreground="White" 
+                        BorderThickness="0" Margin="0,0,12,0" Click="TestEmailButton_Click"/>
+                <Button Content="Save Configuration" Padding="16,8" Background="#10B981" Foreground="White" 
+                        BorderThickness="0" Margin="0,0,12,0" Click="SaveButton_Click"/>
+                <Button Content="Cancel" Padding="16,8" Background="#6B7280" Foreground="White" 
+                        BorderThickness="0" Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="CardShadow" Color="Black" Direction="270" ShadowDepth="2" Opacity="0.1" BlurRadius="8"/>
+    </Window.Resources>
+</Window>

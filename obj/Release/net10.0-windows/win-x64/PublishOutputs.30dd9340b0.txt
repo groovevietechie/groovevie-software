@@ -1,0 +1,3 @@
+C:\TECHTASKERSOLUTIONS\groovevie_software\GroovevieSoftware\publish\GroovevieSoftware.pdb
+C:\TECHTASKERSOLUTIONS\groovevie_software\GroovevieSoftware\publish\appsettings.json
+C:\TECHTASKERSOLUTIONS\groovevie_software\GroovevieSoftware\publish\GroovevieSoftware.exe
